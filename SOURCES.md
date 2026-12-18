@@ -127,6 +127,7 @@ Google
   [/swarm](https://antigravity.google/docs/swarm/), [/boost](https://antigravity.google/docs/boost/) and
   [/teamwork](https://antigravity.google/docs/teamwork/): the quotes and prompts in `antigravity/` and `prompts/`.
 - [Antigravity terms](https://antigravity.google/terms/): headless use from another harness.
+- [Antigravity rules](https://antigravity.google/docs/rules): Antigravity reads `AGENTS.md` (the optional rules step).
 - [agents-cli template AGENTS.md](https://github.com/google/agents-cli/blob/main/extensions/claude/template/AGENTS.md)
   (Apache-2.0): rules lines 5 and 6.
 - [Towards a science of scaling agent systems](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/):

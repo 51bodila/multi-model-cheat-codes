@@ -49,7 +49,8 @@ More prompts from OpenAI's docs: [prompts/codex.md](../prompts/codex.md).
 ## Where the files go
 
 OpenAI: "add standalone TOML files under `~/.codex/agents/` for personal agents or `.codex/agents/` for
-project-scoped agents." Project settings go in `.codex/config.toml`. Codex loads a project's `.codex` folder only
+project-scoped agents." Project settings go in `.codex/config.toml`. Codex protects the `.codex` folder, so it asks
+before it writes there. Codex loads a project's `.codex` folder only
 after you trust the project ("Trust and continue").
 
 ## What OpenAI says about picking models

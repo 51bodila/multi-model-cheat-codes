@@ -119,6 +119,9 @@ leads, and custom agents in `.codex/agents/` can run on their own model.
 Create these two files in `.codex/agents/` inside the project folder. They are the examples from OpenAI's subagents
 page, copied as they are. Only the first comment line is added.
 
+Codex protects the `.codex` folder, so ask the user to approve the write. If it's refused, show both files and tell
+the user to create them by hand in `.codex/agents/`.
+
 `.codex/agents/pr-explorer.toml`
 
 ```toml
@@ -223,10 +226,10 @@ Hydrogen).
 ## Step 3. Optional: the rules file
 
 Ask once: "Do you also want the 6-line rules file? It loads with every request, so it costs a little on every
-message." The default is no. Skip this step in Antigravity.
+message." The default is no.
 
-If the user says yes, add the block below to the end of the project's rules file. In Codex that's `AGENTS.md`. In
-Claude Code it's `CLAUDE.md` if the project has one, else `AGENTS.md` (Anthropic: "By default, Claude reads
+If the user says yes, add the block below to the end of the project's rules file. In Codex and Antigravity that's
+`AGENTS.md`. In Claude Code it's `CLAUDE.md` if the project has one, else `AGENTS.md` (Anthropic: "By default, Claude reads
 `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it."). Keep the user's own lines,
 back up the file first, and add the block to the undo. Each line's source is in this repo's `rules/README.md`.
 

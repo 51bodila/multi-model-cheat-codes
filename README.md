@@ -20,8 +20,8 @@ Your agent works out which app it is in, shows you exactly what it will change, 
 it.
 
 - **Claude Code** asks before it writes to the `.claude` folder: allow it.
-- **Codex** asks to open the link: click Approve. If it still can't read it, clone this repo or paste SETUP.md into
-  the chat.
+- **Codex** asks twice: once to open the link, once to write into `.codex`. Approve both. If it still can't read the
+  link, clone this repo or paste SETUP.md into the chat.
 - **Antigravity** can't change its own settings, so it gives you the 3 clicks.
 
 It doesn't work in the plain claude.ai, ChatGPT or Gemini chat apps. They can read this repo and explain it, but they

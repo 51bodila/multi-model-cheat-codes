@@ -25,6 +25,9 @@ companies warn that more agents burn more tokens (see [limits](../limits/)).
 ## Which file it goes in
 
 - Codex reads `AGENTS.md`.
+- Antigravity: "You can place an `AGENTS.md` or `GEMINI.md` file—or a `.agents/rules/` directory—in your workspace
+  folder and in any parent folder up to the repository root." And: "`AGENTS.md` and `GEMINI.md` don't require
+  frontmatter." ([rules docs](https://antigravity.google/docs/rules))
 - Claude Code reads `CLAUDE.md`. Anthropic: "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in
   your working directory or above it." So in Claude Code, add the lines to `CLAUDE.md` if you have one, else to
   `AGENTS.md` (Claude Code 2.1.277 or later). Anthropic also says: "target under 200 lines per CLAUDE.md file."
