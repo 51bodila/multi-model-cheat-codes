@@ -89,3 +89,49 @@ Every setting and number in this repo, with the exact words and the page it come
 [Gemini 4 Carbon in Google Antigravity](https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity) and
 [/swarm](https://antigravity.google/docs/swarm/)
 - "parallel multi-agent systems consume quota much faster than a standard chat."
+
+## Added 19 December 2026
+
+OpenAI
+- [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents): Example 1 (pr_explorer, reviewer,
+  docs_researcher and its project config) and Example 2 (code_mapper, browser_debugger, ui_fixer and its project
+  config), copied in `codex/`. "If you select GPT-6 Luna explicitly, start with `high`."
+- [codex-plugin-cc](https://github.com/openai/codex-plugin-cc): the install steps and requirements in
+  `mixing-companies/`.
+- [Codex orchestrator prompt](https://github.com/openai/codex/blob/main/codex-rs/core/templates/agents/orchestrator.md)
+  (Apache-2.0) and the [Codex prompting guide](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra): rules lines
+  2 to 4.
+- [Maintaining software with the GPT-6 family](https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family):
+  "GPT-6.1 Sol Ultra produced 92% as many findings as GPT-6 Astra Ultra at 14% of the API cost."
+- [API pricing](https://developers.openai.com/api/docs/pricing).
+
+Anthropic
+- [code-review plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review)
+  (Apache-2.0): the haiku, sonnet and Opus agent lines.
+- [The advisor strategy](https://claude.com/blog/the-advisor-strategy): the SWE-bench Multilingual and BrowseComp
+  numbers.
+- [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): "outperformed
+  single-agent Claude Opus 4 by 90.2% on our internal research eval".
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
+  rules line 1.
+- [Subagents](https://code.claude.com/docs/en/sub-agents), [agent teams](https://code.claude.com/docs/en/agent-teams)
+  and [memory](https://code.claude.com/docs/en/memory): the quotes in `claude-code/` and `rules/`.
+- [API pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+- [Plan big, execute small](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_plan_big_execute_small.ipynb)
+  (cookbook).
+
+Google
+- [Choosing a model](https://aistudio.google.com/docs/choosing-a-model): the pair-models code in `gemini-api/`, the
+  model table and the thinking levels.
+- [Models](https://antigravity.google/docs/models/), [subagents](https://antigravity.google/docs/subagents/),
+  [/swarm](https://antigravity.google/docs/swarm/), [/boost](https://antigravity.google/docs/boost/) and
+  [/teamwork](https://antigravity.google/docs/teamwork/): the quotes and prompts in `antigravity/` and `prompts/`.
+- [Antigravity terms](https://antigravity.google/terms/): headless use from another harness.
+- [agents-cli template AGENTS.md](https://github.com/google/agents-cli/blob/main/extensions/claude/template/AGENTS.md)
+  (Apache-2.0): rules lines 5 and 6.
+- [Towards a science of scaling agent systems](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/):
+  +80.9% on tasks that split, 39 to 70% worse on step-by-step tasks.
+- [Gemini API pricing](https://aistudio.google.com/docs/pricing).
+
+Other
+- [arXiv 2607.21656](https://arxiv.org/abs/2607.21656): the cross-company review study, 116 coding tasks.

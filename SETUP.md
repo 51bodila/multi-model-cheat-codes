@@ -22,6 +22,7 @@ order. Every setting below comes from the vendor's own documentation, linked nex
 3. Before you change a file that already exists, copy it next to itself with `.backup` added to its name.
 4. Don't install anything and don't run scripts from the internet.
 5. If what you see doesn't match this page (a menu, a model name, an error), stop and tell the user. Don't guess.
+6. Everything you need is on this page. If you also open this repo's folders, open only the one for your app.
 
 ## Branch A: Claude Code (Anthropic)
 
@@ -72,6 +73,9 @@ Use `"fable"` instead of `"opus"` if the user chose Fable. If the user prefers o
 }
 ```
 
+The same files are ready in this repo's `claude-code` folder: `advisor-opus`, `advisor-fable` and
+`opusplan`.
+
 If the project is a git repository and you create this file by hand, add `.claude/settings.local.json` to
 `.gitignore`. The settings docs say: "if you create it by hand, add it to `.gitignore` yourself". If you created
 `.gitignore` only for this, say so in the undo.
@@ -115,7 +119,7 @@ leads, and custom agents in `.codex/agents/` can run on their own model.
 Create these two files in `.codex/agents/` inside the project folder. They are the examples from OpenAI's subagents
 page, copied as they are. Only the first comment line is added.
 
-`.codex/agents/pr_explorer.toml`
+`.codex/agents/pr-explorer.toml`
 
 ```toml
 # From OpenAI's Codex docs, https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 2026-12-18)
@@ -146,6 +150,10 @@ Prioritize correctness, security, behavior regressions, and missing test coverag
 Lead with concrete findings, include reproduction steps when possible, and avoid style-only comments unless they hide a real bug.
 """
 ```
+
+OpenAI's page names the files `pr-explorer.toml` and `reviewer.toml`, and Codex goes by the `name` inside. The same
+files are ready in this repo's `codex/pr-review` folder. OpenAI's second example team, for UI bugs, is in
+`codex/ui-debugging`: offer it only if the user asks for it.
 
 ### B2. Turn it on
 
@@ -204,12 +212,35 @@ executor (agy 1.5.14 or later). To start the CLI in Orchestrator mode: `agy --mo
 - /swarm runs many agents at once, on every plan, as a preview. Google: "parallel multi-agent systems consume quota
   much faster than a standard chat."
   ([Antigravity blog](https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity))
+- More from Google (/swarm, subagents, /boost, /teamwork) is in this repo's `antigravity` folder. Don't turn it on as
+  part of this setup.
 
 ### C3. Undo
 
 Pick your old model in the model selector, and set Executor back to what it was before (the default is Gemini
 Hydrogen).
 
-## Step 3. Finish
+## Step 3. Optional: the rules file
+
+Ask once: "Do you also want the 6-line rules file? It loads with every request, so it costs a little on every
+message." The default is no. Skip this step in Antigravity.
+
+If the user says yes, add the block below to the end of the project's rules file. In Codex that's `AGENTS.md`. In
+Claude Code it's `CLAUDE.md` if the project has one, else `AGENTS.md` (Anthropic: "By default, Claude reads
+`AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it."). Keep the user's own lines,
+back up the file first, and add the block to the undo. Each line's source is in this repo's `rules/README.md`.
+
+```markdown
+## Working with several models and agents
+
+- Use subagents when tasks can run in parallel, require isolated context, or involve independent workstreams that don't need to share state. For simple tasks, sequential operations, single-file edits, or tasks where you need to maintain context across steps, work directly rather than delegating.
+- If sub-agents are running, wait for them before yielding, unless the user asks an explicit question.
+- When you ask sub-agent to do the work for you, your only role becomes to coordinate them. Do not perform the actual work while they are working.
+- When wrapping up, have each agent stop the background jobs it started and remove the temporary files it created.
+- Change only what was asked. Keep surrounding code, comments, and config values.
+- Same error three times means fix the cause, not retry.
+```
+
+## Step 4. Finish
 
 Tell the user in three short lines what changed, how to use it, and how to undo it.

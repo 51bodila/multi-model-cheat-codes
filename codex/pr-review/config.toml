@@ -1,4 +1,5 @@
-# From OpenAI's Codex docs: https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 19 December 2026)
+# From OpenAI's Codex docs, https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 2026-12-19)
+# Project config: merge into .codex/config.toml. Only docs_researcher needs the MCP server below.
 [agents]
 max_concurrent_threads_per_session = 8
 

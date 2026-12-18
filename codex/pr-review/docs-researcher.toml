@@ -1,4 +1,5 @@
-# From OpenAI's Codex docs: https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 19 December 2026)
+# From OpenAI's Codex docs, https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 2026-12-19)
+# Copy to .codex/agents/docs-researcher.toml in your project. Needs the docs MCP server from config.toml.
 name = "docs_researcher"
 description = "Documentation specialist that uses the docs MCP server to verify APIs and framework behavior."
 model = "gpt-6-luna"

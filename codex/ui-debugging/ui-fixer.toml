@@ -1,4 +1,7 @@
-# From OpenAI's Codex docs: https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 19 December 2026)
+# From OpenAI's Codex docs, https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 2026-12-19)
+# Copy to .codex/agents/ui-fixer.toml in your project.
+# OpenAI's example also has a [[skills.config]] block that turns off one skill by a path on their own machine
+# (/Users/me/...). It is left out here, because that path won't exist on yours.
 name = "ui_fixer"
 description = "Implementation-focused agent for small, targeted fixes after the issue is understood."
 model = "gpt-6-luna"

@@ -1,14 +1,37 @@
 # Optional rules file
 
-Six lines from the vendors' own files. It is optional because a rules file loads with every request.
+Six lines for your project's rules file, each one copied from Anthropic, OpenAI or Google. It's optional: a rules
+file loads with every request, so it costs a little on every message. SETUP.md asks once, and the default is no.
 
-To use it, add the block from [AGENTS.md](AGENTS.md) to your project's `AGENTS.md`. Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so if you have a `CLAUDE.md`, add it there.
+The file: [AGENTS.md](AGENTS.md)
 
-| Line | Source |
-| --- | --- |
-| 1 | Anthropic: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices |
-| 2, 3 | OpenAI Codex, Apache-2.0: https://github.com/openai/codex/blob/main/codex-rs/core/templates/agents/orchestrator.md |
-| 4 | OpenAI: https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra |
-| 5, 6 | Google agents-cli, Apache-2.0: https://github.com/google/agents-cli/blob/main/extensions/claude/template/AGENTS.md |
+## Where each line comes from
 
-We left out one line from the same OpenAI file, "Prefer multiple sub-agents to parallelize your work", because more agents use more of your limits.
+1. Anthropic, the sample prompt for subagent use in
+   [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+2. and 3. OpenAI, Codex's own orchestrator prompt,
+   [codex-rs/core/templates/agents/orchestrator.md](https://github.com/openai/codex/blob/main/codex-rs/core/templates/agents/orchestrator.md)
+   (Apache-2.0). Bold removed in line 2.
+4. OpenAI, the [Codex prompting guide](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra).
+5. and 6. Google, the template AGENTS.md in
+   [google/agents-cli](https://github.com/google/agents-cli/blob/main/extensions/claude/template/AGENTS.md)
+   (Apache-2.0).
+
+## Left out on purpose
+
+The same OpenAI file also says "Prefer multiple sub-agents to parallelize your work." We left it out: all three
+companies warn that more agents burn more tokens (see [limits](../limits/)).
+
+## Which file it goes in
+
+- Codex reads `AGENTS.md`.
+- Claude Code reads `CLAUDE.md`. Anthropic: "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in
+  your working directory or above it." So in Claude Code, add the lines to `CLAUDE.md` if you have one, else to
+  `AGENTS.md` (Claude Code 2.1.277 or later). Anthropic also says: "target under 200 lines per CLAUDE.md file."
+  ([memory docs](https://code.claude.com/docs/en/memory))
+
+## Official rules files worth reading
+
+- OpenAI Agents SDK: [AGENTS.md](https://github.com/openai/openai-agents-python/blob/main/AGENTS.md) (MIT)
+- Google ADK: [AGENTS.md](https://github.com/google/adk-python/blob/main/AGENTS.md) (Apache-2.0)
+- Anthropic's Claude Code GitHub Action: [CLAUDE.md](https://github.com/anthropics/claude-code-action/blob/main/CLAUDE.md) (MIT)
