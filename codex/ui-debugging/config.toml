@@ -1,0 +1,7 @@
+# From OpenAI's Codex docs: https://learn.chatgpt.com/docs/agent-configuration/subagents (checked 19 December 2026)
+[agents]
+max_concurrent_threads_per_session = 6
+
+[mcp_servers.chrome_devtools]
+url = "http://localhost:3000/mcp"
+startup_timeout_sec = 20
