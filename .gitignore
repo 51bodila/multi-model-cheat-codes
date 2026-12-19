@@ -1,0 +1,8 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code (personal files; .claude/settings.json is committed)
+.claude/settings.local.json
+CLAUDE.local.md
